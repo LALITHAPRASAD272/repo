@@ -32,9 +32,9 @@ stages:
               scriptPath: 'scripts/enable-diagnostics.sh'
 
 # PROD
-- stage: Prod
+- stage: Prodenv
 
-  displayName: Enable Diagnostics - Prod
+  displayName: Enable Diagnostics - Prodenv
 
   dependsOn: PreProd
 
@@ -45,7 +45,7 @@ stages:
 
     displayName: Run Diagnostics Script
 
-    environment: Prod
+    environment: Prodenv
 
     strategy:
       runOnce:
