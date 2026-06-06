@@ -6,15 +6,15 @@ pool:
 stages:
 
 # PREPROD
-- stage: PreProd
-  displayName: Enable Diagnostics - PreProd
+- stage: preprod
+  displayName: Enable Diagnostics - preprod
 
   jobs:
   - deployment: DeployPreProd
 
     displayName: Run Diagnostics Script
 
-    environment: PreProd
+    environment: preprod
 
     strategy:
       runOnce:
@@ -31,12 +31,12 @@ stages:
               scriptLocation: scriptPath
               scriptPath: 'scripts/enable-diagnostics.sh'
 
-# PROD
-- stage: Prodenv
+# PRODenv
+- stage: prodenv
 
-  displayName: Enable Diagnostics - Prodenv
+  displayName: Enable Diagnostics - prodenv
 
-  dependsOn: PreProd
+  dependsOn: preprod
 
   condition: succeeded()
 
@@ -45,7 +45,7 @@ stages:
 
     displayName: Run Diagnostics Script
 
-    environment: Prodenv
+    environment: prodenv
 
     strategy:
       runOnce:
